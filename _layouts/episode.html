@@ -30,6 +30,15 @@ css: each-episode-styles.css
     {% for paragraph in description_paragraphs %}{% assign paragraph = paragraph | strip %}{% if paragraph != "" %}<p>{{ paragraph }}</p>
     {% endif %}{% endfor %}
   </div>
+  {% if page.chapters %}
+  <section class="episode-chapters">
+    <h2>Chapters</h2>
+    {% for chapter in page.chapters %}
+    <h3><span class="chapter-time">{{ chapter.time }}</span> {{ chapter.title }}</h3>
+    <p>{{ chapter.text }}</p>
+    {% endfor %}
+  </section>
+  {% endif %}
 
   {% assign season = page.season | default: 1 %}
   {% if season == 1 %}
