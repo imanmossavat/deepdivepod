@@ -21,7 +21,7 @@ css: each-episode-styles.css
     </div>
   {% endif %}
 
-  <iframe src="{{ spotify_embed }}" width="100%" height="152" frameborder="0" allow="encrypted-media"></iframe>
+  <iframe id="spotify-player" src="{{ spotify_embed }}" width="100%" height="152" frameborder="0" allow="encrypted-media"></iframe>
   {% capture paragraph_break %}
 
 {% endcapture %}
@@ -34,10 +34,13 @@ css: each-episode-styles.css
   <section class="episode-chapters">
     <h2>Chapters</h2>
     {% for chapter in page.chapters %}
-    <h3><span class="chapter-time">{{ chapter.time }}</span> {{ chapter.title }}</h3>
+    {% assign chapter_seconds = 0 %}{% assign time_parts = chapter.time | split: ':' %}{% for part in time_parts %}{% assign part_number = part | times: 1 %}{% assign chapter_seconds = chapter_seconds | times: 60 | plus: part_number %}{% endfor %}
+    <h3><a class="chapter-link" href="{{ page.spotify | split: '?' | first | replace: '/embed/episode/', '/episode/' }}?t={{ chapter_seconds }}" target="_blank" rel="noopener" data-seconds="{{ chapter_seconds }}" title="Play from {{ chapter.time }}"><span class="chapter-time">▶&#xFE0E; {{ chapter.time }}</span> {{ chapter.title }}</a></h3>
     <p>{{ chapter.text }}</p>
     {% endfor %}
   </section>
+  <script src="{{ '/assets/js/chapters.js' | relative_url }}"></script>
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
   {% endif %}
 
   {% assign season = page.season | default: 1 %}

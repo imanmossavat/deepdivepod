@@ -241,3 +241,13 @@ article .episode-chapters p {
   .episode-chapters h2 { padding: 0 30px; font-size: 24px; }
   .episode-chapters h3 { padding: 0 30px; font-size: 19px; }
 }
+
+.episode-chapters .chapter-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.episode-chapters .chapter-link:hover,
+.episode-chapters .chapter-link:focus-visible {
+  text-decoration: underline;
+}
