@@ -28,6 +28,15 @@ collections:
         widget: "list"
         field: 
           { label: "Tag", name: "tag", widget: "string" }
+      - label: "Chapters"
+        name: "chapters"
+        widget: "list"
+        required: false
+        hint: "Optional. Shown under the description."
+        fields:
+          - { label: "Start Time", name: "time", widget: "string", hint: "MM:SS, e.g. 03:45" }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Text", name: "text", widget: "text" }
       - label: "External Links"
         name: "links"
         widget: "list"
